@@ -31,3 +31,12 @@ prices change only a few times a year.
 - If a source fails, the previous values are kept and an `errors` field is added.
 - GitHub disables scheduled workflows in repos with no activity for 60 days; the bot's own
   commits count as activity, but if it ever stops, open Actions and re-enable it.
+
+## panchangam/ — yearly calendar data
+
+`panchangam/index.json` lists one file per calendar year (`2027.json`, `2028.json`, …) with a
+`revision` and `sha256`. The app checks it once a day and downloads a year when its revision is
+newer than the phone's copy, so a new year — or a corrected holiday list — needs no app update.
+Generate with `tools/panchangam/generate.py --years 2027 2028 --publish ../../rates-data/panchangam`
+in the app repo. Add each year's TN Government holiday list (usually notified in October–November)
+and re-run before pushing.

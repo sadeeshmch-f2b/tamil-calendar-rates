@@ -1,0 +1,21 @@
+{
+ "format": 3,
+ "files": [
+  {
+   "year": 2027,
+   "file": "2027.json",
+   "revision": 1,
+   "sha256": "c6dcf38152ba938dfc60b2b03a2f5a061110e59d27d1e2fa81d3a6ab9f85430c",
+   "bytes": 32269,
+   "days": 365
+  },
+  {
+   "year": 2028,
+   "file": "2028.json",
+   "revision": 1,
+   "sha256": "e693c288bd8bf5d6eba0c5db4ac4bfe758fc5dcaf0e1ba6fba78d47ed57f55cc",
+   "bytes": 31249,
+   "days": 366
+  }
+ ]
+}
