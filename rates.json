@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T20:48+05:30",
+ "generatedAt": "2026-12-04T07:00+05:30",
  "gold": {
   "date": "2026-12-03",
   "prevDate": "2026-12-02",
@@ -52,9 +52,9 @@
   "source": "LiveChennai (Tamil Nadu jewellers' board rate)"
  },
  "usd": {
-  "date": "2026-12-03",
-  "inr": 93.08,
-  "prev": 92.59,
+  "date": "2026-12-04",
+  "inr": 93.09,
+  "prev": 93.08,
   "source": "Rates By Exchange Rate API"
  },
  "fuel": {
