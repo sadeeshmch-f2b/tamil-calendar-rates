@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-11T01:41+05:30",
+ "generatedAt": "2026-12-11T06:00+05:30",
  "gold": {
   "date": "2026-12-10",
   "prevDate": "2026-12-09",
@@ -52,9 +52,9 @@
   "source": "LiveChennai (Tamil Nadu jewellers' board rate)"
  },
  "usd": {
-  "date": "2026-12-10",
-  "inr": 92.64,
-  "prev": 92.67,
+  "date": "2026-12-11",
+  "inr": 92.84,
+  "prev": 92.64,
   "source": "Rates By Exchange Rate API"
  },
  "fuel": {
@@ -63,8 +63,5 @@
   "diesel": 99.55,
   "checked": "2026-11-09",
   "source": "எண்ணெய் நிறுவன விலை (கைமுறையாகப் புதுப்பிக்கப்படுகிறது)"
- },
- "errors": [
-  "tn: HTTP Error 522: <none>"
- ]
+ }
 }
