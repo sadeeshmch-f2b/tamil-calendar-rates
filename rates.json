@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-20T19:07+05:30",
+ "generatedAt": "2026-12-20T22:59+05:30",
  "gold": {
   "date": "2026-12-18",
   "prevDate": "2026-12-17",
@@ -63,8 +63,5 @@
   "diesel": 99.55,
   "checked": "2026-11-09",
   "source": "எண்ணெய் நிறுவன விலை (கைமுறையாகப் புதுப்பிக்கப்படுகிறது)"
- },
- "errors": [
-  "tn: The read operation timed out"
- ]
+ }
 }
