@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-22T02:48+05:30",
+ "generatedAt": "2026-12-22T12:34+05:30",
  "gold": {
   "date": "2026-12-21",
   "prevDate": "2026-12-18",
@@ -39,22 +39,22 @@
   ]
  },
  "tn": {
-  "date": "2026-12-21",
-  "prevDate": "2026-12-20",
-  "g22": 11645.0,
-  "prev22": 11685.0,
-  "g24": 12704.0,
-  "prev24": 12747.0,
-  "sovereign22": 93160,
-  "silverDate": "2026-12-21",
-  "silverGram": 165.0,
+  "date": "2026-12-22",
+  "prevDate": "2026-12-21",
+  "g22": 11540.0,
+  "prev22": 11645.0,
+  "g24": 12589.0,
+  "prev24": 12704.0,
+  "sovereign22": 92320,
+  "silverDate": "2026-12-22",
+  "silverGram": 160.0,
   "silverPrev": 165.0,
   "source": "LiveChennai (Tamil Nadu jewellers' board rate)"
  },
  "usd": {
-  "date": "2026-12-21",
-  "inr": 92.59,
-  "prev": 92.67,
+  "date": "2026-12-22",
+  "inr": 92.5,
+  "prev": 92.59,
   "source": "Rates By Exchange Rate API"
  },
  "fuel": {
@@ -63,8 +63,5 @@
   "diesel": 99.55,
   "checked": "2026-11-09",
   "source": "எண்ணெய் நிறுவன விலை (கைமுறையாகப் புதுப்பிக்கப்படுகிறது)"
- },
- "errors": [
-  "tn: The read operation timed out"
- ]
+ }
 }
