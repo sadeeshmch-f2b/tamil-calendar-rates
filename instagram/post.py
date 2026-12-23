@@ -51,6 +51,8 @@ def caption(d: Day) -> str:
               "",
               "(சென்னை நேரம். உங்கள் ஊரின் நேரம், தங்கம் விலை, விரத நாட்கள் ஆப்பில்.)",
               "📲 இலவச ஆப்: Google Play-இல் \"Aara Tamil Calendar 2027\"",
+              # Whoever messages gets the app link from the auto-reply set in Meta Business Suite.
+              "💬 ஆப் லிங்க் வேண்டுமா? எங்களுக்கு \"APP\" என்று மெசேஜ் அனுப்புங்கள்.",
               "", TAGS]
     credit = credit_for(d)
     if credit:
