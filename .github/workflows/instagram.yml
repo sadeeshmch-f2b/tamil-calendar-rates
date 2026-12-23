@@ -1,0 +1,85 @@
+# Posts the day's panchangam to @aaracalendar, about 6 in the morning (IST).
+# Runs by itself only when the repository variable INSTAGRAM_LIVE is "yes". See instagram/README.md.
+name: instagram
+
+on:
+  schedule:
+    # GitHub starts scheduled runs hours late, so there are many slots. A run that starts before
+    # 6:00 IST waits for 6:00; later runs post only if the day's post is not there yet.
+    - cron: "37 18,20,22 * * *"  # 00:07, 02:07, 04:07 IST
+    - cron: "37 0,2,4 * * *"     # 06:07, 08:07, 10:07 IST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = test the token and make the image, post nothing. post = post today's image now."
+        type: choice
+        options: [check, post]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+
+jobs:
+  post:
+    if: github.event_name == 'workflow_dispatch' || vars.INSTAGRAM_LIVE == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      TZ: Asia/Kolkata
+      MODE: ${{ inputs.mode || 'scheduled' }}
+    defaults:
+      run:
+        working-directory: instagram
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pillow
+
+      - name: Is there something to post?
+        id: due
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: |
+          if [[ $MODE == check ]]; then python post.py check; exit; fi
+          # Too late in the day for a morning post (a run that GitHub started very late).
+          if [[ $MODE == scheduled && $(date +%H%M) > 1500 ]]; then echo "After 15:00, not posting."; exit; fi
+          code=0; python post.py due || code=$?
+          if [[ $code == 0 ]]; then echo "post=yes" >> "$GITHUB_OUTPUT"; elif [[ $code != 3 ]]; then exit $code; fi
+
+      - name: Wait for 6 in the morning
+        if: steps.due.outputs.post == 'yes' && env.MODE == 'scheduled'
+        run: while [[ $(date +%H%M) < 0600 ]]; do sleep 60; done
+
+      - name: Make the image
+        if: always() && (steps.due.outputs.post == 'yes' || env.MODE == 'check')
+        run: python make_image.py "$(date +%F)" 1 out
+
+      - uses: actions/upload-artifact@v4
+        if: always() && env.MODE == 'check'
+        with:
+          name: image
+          path: instagram/out
+
+      # Instagram fetches the image from a public address. The branch holds only the latest image
+      # (it is overwritten), so the repository does not grow.
+      - name: Put the image online and post it
+        if: steps.due.outputs.post == 'yes'
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: |
+          day=$(date +%F)
+          dir=$(mktemp -d)
+          cp "out/$day.jpg" "$dir/"
+          git -C "$dir" init -q -b instagram-image
+          git -C "$dir" add .
+          git -C "$dir" -c user.name=rates-bot -c user.email=rates-bot@users.noreply.github.com commit -qm "$day"
+          auth=$(git config --get http.https://github.com/.extraheader)
+          git -C "$dir" -c "http.https://github.com/.extraheader=$auth" push -qf "https://github.com/$GITHUB_REPOSITORY" instagram-image
+          url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git -C "$dir" rev-parse HEAD)/$day.jpg"
+          for i in 1 2 3 4 5 6; do curl -sfo /dev/null "$url" && break; sleep 10; done
+          python post.py publish "$url"
