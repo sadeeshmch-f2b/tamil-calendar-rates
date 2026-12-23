@@ -1,7 +1,7 @@
 # Daily rates for the நாட்காட்டி app
 
 `rates.json` here is what the app shows as today's gold, silver, USD and fuel prices.
-A free GitHub Actions job updates it four times a day; GitHub Pages serves it.
+A free GitHub Actions job updates it through the day, and in the morning waits for the jewellers' rate; GitHub Pages serves it.
 Live copy: https://sadeeshmch-f2b.github.io/tamil-calendar-rates/rates.json
 
 ## One-time setup (about 10 minutes)
