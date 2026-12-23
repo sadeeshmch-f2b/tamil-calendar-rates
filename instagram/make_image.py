@@ -61,7 +61,7 @@ def html(d: Day) -> str:
     return f"""<!doctype html><html lang="ta"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <img class="photo" src="{(HERE / "pictures" / f"{picture}.jpg").as_uri()}"><div class="shade"></div>
 <div class="hello">{greeting}</div>
-<div class="text"><div class="date"><b>{d.date.day} {MONTHS[d.date.month - 1]}</b><br>{d.weekday}</div>
+<div class="text"><div class="date"><b>{d.date.day} {MONTHS[d.date.month - 1]} {d.date.year}</b><br>{d.weekday}</div>
 <div class="star{" long" if len(star) > 34 else ""}">{escape(star)}</div>{special}
 <div class="good"><small>இன்று நல்ல நேரம்</small>{good}</div>
 <div class="rahu">ராகு காலம்: {span(d.rahu)}</div></div>
