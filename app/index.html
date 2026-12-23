@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aara Tamil Calendar 2027 – இலவச ஆப்</title>
+<meta name="description" content="தினசரி பஞ்சாங்கம், நல்ல நேரம், ராகு காலம், விரத நாட்கள், தங்கம் விலை – எல்லாம் ஒரே ஆப்பில்.">
+<meta property="og:title" content="Aara Tamil Calendar 2027 – இலவச ஆப்">
+<meta property="og:description" content="தினசரி பஞ்சாங்கம், நல்ல நேரம், ராகு காலம், விரத நாட்கள், தங்கம் விலை.">
+<meta property="og:image" content="https://sadeeshmch-f2b.github.io/tamil-calendar-rates/app/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+         background: linear-gradient(#6d0f12, #a62512); color: #fff; font-family: system-ui, "Noto Sans Tamil", sans-serif;
+         text-align: center; line-height: 1.6; }
+  main { width: 100%; max-width: 400px; }
+  img { width: 112px; height: 112px; border-radius: 24px; }
+  h1 { font-size: 25px; margin: 16px 0 4px; }
+  p { margin: 8px 0; }
+  a.get { display: block; margin: 24px 0; padding: 17px; border-radius: 14px; background: #ffd54f; color: #4a0a0a;
+          font-size: 19px; font-weight: 700; text-decoration: none; }
+  .help { background: #fff8e1; color: #3b1a12; border-radius: 14px; padding: 14px 16px; font-size: 15px; text-align: left; }
+  .help a { color: #a62512; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1>Aara Tamil Calendar 2027</h1>
+  <p>பஞ்சாங்கம் • நல்ல நேரம் • ராகு காலம்<br>விரத நாட்கள் • தங்கம் விலை</p>
+  <a class="get" id="get" href="https://play.google.com/store/apps/details?id=com.aara.tamilcalendar">இலவச ஆப் – இன்ஸ்டால்</a>
+  <div class="help" id="help"><b>Play Store திறக்கவில்லையா?</b><br>
+    Play Store ஆப்பைத் திறந்து <b>Aara Tamil Calendar 2027</b> என்று தேடுங்கள்,
+    அல்லது <a href="https://play.google.com/store/apps/details?id=com.aara.tamilcalendar">இந்த இணைப்பைத்</a> தொடுங்கள்.</div>
+</main>
+<script>
+  // The browser inside Instagram often doesn't pass a normal Play Store link to the Play Store app.
+  // On Android an intent link names that app directly; where it isn't understood, the web page opens.
+  if (/Android/i.test(navigator.userAgent)) {
+    var link = document.getElementById("get");
+    link.href = "intent://play.google.com/store/apps/details?id=com.aara.tamilcalendar" +
+      "#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.vending;" +
+      "S.browser_fallback_url=" + encodeURIComponent(link.href) + ";end";
+  } else if (/iPhone|iPad/i.test(navigator.userAgent)) {
+    document.getElementById("help").textContent = "இந்த ஆப் இப்போது Android போன்களுக்கு மட்டும்.";
+  }
+</script>
+</body>
+</html>
