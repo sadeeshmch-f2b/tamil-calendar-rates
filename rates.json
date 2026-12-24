@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T07:59+05:30",
+ "generatedAt": "2026-12-24T09:44+05:30",
  "gold": {
   "date": "2026-12-23",
   "prevDate": "2026-12-22",
@@ -39,14 +39,14 @@
   ]
  },
  "tn": {
-  "date": "2026-12-23",
-  "prevDate": "2026-12-22",
-  "g22": 11560.0,
-  "prev22": 11540.0,
-  "g24": 12611.0,
-  "prev24": 12589.0,
-  "sovereign22": 92480,
-  "silverDate": "2026-12-23",
+  "date": "2026-12-24",
+  "prevDate": "2026-12-23",
+  "g22": 11640.0,
+  "prev22": 11560.0,
+  "g24": 12698.0,
+  "prev24": 12611.0,
+  "sovereign22": 93120,
+  "silverDate": "2026-12-24",
   "silverGram": 160.0,
   "silverPrev": 160.0,
   "source": "LiveChennai (Tamil Nadu jewellers' board rate)"
